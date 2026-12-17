@@ -2,6 +2,7 @@ from dataset import load_and_split
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 from scipy import stats
+import os
 
 def evaluate(model, pairs):
     model_sims = []
@@ -20,7 +21,8 @@ def evaluate(model, pairs):
     return corr
 
 train, test, val = load_and_split()
-model = SentenceTransformer("D:/Aran/projects/Germantris/model/finetuned-model")
+base_path = os.path.dirname(os.path.dirname(__file__))
+model = SentenceTransformer(os.getenv("MODEL_PATH", os.path.join(base_path, "model", "finetuned-model")))
 result = evaluate(model, test)
 print(result)
 

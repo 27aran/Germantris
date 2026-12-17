@@ -8,13 +8,13 @@
 | Score Range | 0.15 – 0.95 |
 
 ## Training Configuration
-| Parameter | Value |
-|---|---|
-| Base Model | paraphrase-multilingual-MiniLM-L12-v2 |
-| Epochs | 50 |
-| Learning Rate | 2e-5 |
-| Batch Size | 16 |
-| Loss | CosineSimilarityLoss |
+| Parameter | Value                   |
+|---|-------------------------|
+| Base Model | sentence-transformers/all-MiniLM-L6-v2|
+| Epochs | 50                      |
+| Learning Rate | 2e-5                    |
+| Batch Size | 16                      |
+| Loss | CosineSimilarityLoss    |
 
 ## Results
 | Model | Spearman Correlation |

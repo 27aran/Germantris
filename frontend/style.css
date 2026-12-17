@@ -12,6 +12,7 @@ body {
     font-family: 'Inter', sans-serif;
     min-height: 100vh;
     margin: 0;
+    background-color: #0b0f1a;
 }
 
 body::before {
