@@ -7,4 +7,5 @@ data/raw/
 *.bin
 *.pt
 .idea/
-model/finetuned_model/
+model/finetuned-model/
+.ipynb_checkpoints/

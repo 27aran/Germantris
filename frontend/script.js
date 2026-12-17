@@ -71,7 +71,7 @@ async function startNewRound() {
     hitCount = 0
     updateScoreDisplay()
 
-    const response = await fetch('http://localhost:8000/new_round')
+    const response = await fetch('/new_round')
     const data = await response.json()
 
     currentTarget = data.target
@@ -94,7 +94,7 @@ function startDifficultyTimer() {
         if (isAnimating) return  // nicht mitten in eine laufende Animation reinfunken
 
         try {
-            const response = await fetch('http://localhost:8000/add_word', {
+            const response = await fetch('/add_word', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({candidates: currentCandidates})
@@ -282,7 +282,7 @@ document.getElementById('submit').addEventListener('click', async () => {
 
     isAnimating = true
     try {
-        const response = await fetch('http://localhost:8000/guess', {
+        const response = await fetch('/guess', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({guess: input, target: currentTarget, candidates: currentCandidates})

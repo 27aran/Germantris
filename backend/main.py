@@ -4,9 +4,6 @@ from src.game import Germantris
 from pydantic import BaseModel
 from fastapi.staticfiles import StaticFiles
 
-app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
-
-
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
@@ -15,10 +12,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 game = Germantris()
-
-@app.get("/")
-def root():
-    return {"message": "Willkommen zu Germantris"}
 
 @app.get("/new_round")
 def new_round():
@@ -64,4 +57,6 @@ class AddWordRequest(BaseModel):
 def add_word(request: AddWordRequest):
     new_word = game.add_word(request.candidates)
     return {"word": new_word}
+
+app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
 
